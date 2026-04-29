@@ -1,9 +1,3 @@
-resource "random_string" "suffix" {
-  length  = 6
-  special = false
-  upper   = false
-}
-
 resource "azurerm_resource_group" "main" {
   name     = "rg-epicbook"
   location = var.location
@@ -165,36 +159,4 @@ resource "azurerm_linux_virtual_machine" "backend" {
     sku       = "22_04-lts"
     version   = "latest"
   }
-}
-
-# --- MYSQL (PaaS) ---
-
-resource "azurerm_mysql_flexible_server" "main" {
-  name                   = "mysql-epicbook-${random_string.suffix.result}"
-  resource_group_name    = azurerm_resource_group.main.name
-  location               = azurerm_resource_group.main.location
-  administrator_login    = var.mysql_admin_username
-  administrator_password = var.mysql_admin_password
-  sku_name               = "B_Standard_B1ms"
-  version                = "8.0.21"
-
-  storage {
-    size_gb = 20
-  }
-}
-
-resource "azurerm_mysql_flexible_database" "main" {
-  name                = var.db_name
-  resource_group_name = azurerm_resource_group.main.name
-  server_name         = azurerm_mysql_flexible_server.main.name
-  charset             = "utf8mb4"
-  collation           = "utf8mb4_unicode_ci"
-}
-
-resource "azurerm_mysql_flexible_server_firewall_rule" "allow_all" {
-  name                = "allow-all"
-  resource_group_name = azurerm_resource_group.main.name
-  server_name         = azurerm_mysql_flexible_server.main.name
-  start_ip_address    = "0.0.0.0"
-  end_ip_address      = "255.255.255.255"
 }

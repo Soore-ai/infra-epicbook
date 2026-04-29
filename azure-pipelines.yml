@@ -38,16 +38,12 @@ steps:
           -var="location=eastus" \
           -var="admin_username=$(ADMIN_USERNAME)" \
           -var="ssh_public_key_path=/tmp/id_rsa.pub" \
-          -var="mysql_admin_username=$(MYSQL_ADMIN_USERNAME)" \
-          -var="mysql_admin_password=$MYSQL_ADMIN_PASSWORD" \
           -var="db_name=bookstore"
 
         terraform apply -auto-approve \
           -var="location=eastus" \
           -var="admin_username=$(ADMIN_USERNAME)" \
           -var="ssh_public_key_path=/tmp/id_rsa.pub" \
-          -var="mysql_admin_username=$(MYSQL_ADMIN_USERNAME)" \
-          -var="mysql_admin_password=$MYSQL_ADMIN_PASSWORD" \
           -var="db_name=bookstore"
 
         APP_PUBLIC_IP=$(terraform output -raw app_public_ip)
@@ -59,5 +55,3 @@ steps:
         echo "Backend Public IP: $BACKEND_PUBLIC_IP"
         echo "MySQL FQDN:        $MYSQL_FQDN"
         echo "======================================="
-    env:
-            TF_VAR_mysql_admin_password: $(MYSQL_ADMIN_PASSWORD)

@@ -7,7 +7,7 @@ output "backend_public_ip" {
 }
 
 output "mysql_fqdn" {
-  value = azurerm_mysql_flexible_server.main.fqdn
+  value = azurerm_public_ip.backend.ip_address
 }
 
 output "admin_user" {
